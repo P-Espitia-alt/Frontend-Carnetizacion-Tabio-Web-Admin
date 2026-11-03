@@ -1,8 +1,10 @@
+import { Injectable, signal } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { map } from 'rxjs/operators';
 import { Trabajador, NuevoTrabajador } from '../models/trabajador.model';
 
 // CRUD de trabajadores. Mapea el DTO crudo del backend (idTrabajador) al modelo limpio (id).
+@Injectable()
 export class TrabajadoresService {
   private readonly baseUrl = 'http://localhost:8080';
 

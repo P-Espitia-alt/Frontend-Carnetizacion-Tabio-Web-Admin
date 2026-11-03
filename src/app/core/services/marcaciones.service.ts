@@ -1,7 +1,9 @@
+import { Injectable, signal } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Marcacion } from '../models/marcacion.model';
 
 // Marcaciones. Para el admin: todas las del dia y por rango de fechas.
+@Injectable()
 export class MarcacionesService {
   private readonly baseUrl = 'http://localhost:8080';
 
