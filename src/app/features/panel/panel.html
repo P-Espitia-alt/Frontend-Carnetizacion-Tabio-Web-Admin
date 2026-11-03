@@ -1,0 +1,76 @@
+<div class="panel">
+  <h1 class="panel-titulo">Panel de Control</h1>
+  <!-- Tarjetas de contador -->
+  <div class="stat-grid">
+  <app-stat-card
+    [valor]="2"
+    etiqueta="Autorizaciones Pendientes"
+    class="claro"
+  ></app-stat-card>
+
+  <app-stat-card
+    [valor]="41"
+    etiqueta="Trabajadores Activos"
+    class="azul"
+  ></app-stat-card>
+
+  <app-stat-card
+    [valor]="3"
+    etiqueta="Llamados de Atención"
+    class="azul"
+  ></app-stat-card>
+
+  <app-stat-card
+    [valor]="40"
+    etiqueta="Marcaciones"
+    class="claro"
+  ></app-stat-card>
+  
+</div>
+
+
+  <!-- Tabla de autorizaciones pendientes -->
+  <section class="autorizaciones">
+    <h2>Autorizaciones Pendientes</h2>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Foto</th>
+          <th>Nombre</th>
+          <th>Cédula</th>
+          <th>Cargo</th>
+          <th>Área</th>
+          <th>Estado</th>
+          <th>F. Ingreso</th>
+          <th>F. Autorización</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let t of pendientes">
+          <td class="foto">
+            <img [src]="t.fotoUrl" alt="Foto de {{ t.nombre }}" />
+          </td>
+          <td>{{ t.nombre }}</td>
+          <td>{{ t.cedula }}</td>
+          <td>{{ t.cargo }}</td>
+          <td>{{ t.area }}</td>
+          <td><app-estado-badge [estado]="t.estado"></app-estado-badge></td>
+          <td>{{ t.fIngreso }}</td>
+          <td>{{ t.fAutorizacion }}</td>
+          <td>
+            <button class="btn-autorizar" (click)="autorizar(t)">
+              Autorizar
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- Boton autorizar todo -->
+  <button class="btn-autorizar-todos" (click)="autorizarTodos()">
+      Autorizar a todos
+  </button>
+</div>
