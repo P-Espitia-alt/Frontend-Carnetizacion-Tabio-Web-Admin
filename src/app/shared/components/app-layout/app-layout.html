@@ -1,0 +1,13 @@
+<app-header [titulo]="titulo" (cerrarSesion)="cerrarSesion()"></app-header>
+
+<nav class="nav">
+  <a routerLink="/panel">Panel</a>
+  <a routerLink="/trabajadores">Trabajadores</a>
+  <a routerLink="/registro">Registro</a>
+  <a routerLink="/carnets">Carnets</a>
+  <a routerLink="/reportes">Reportes</a>
+</nav>
+
+<main>
+  <router-outlet></router-outlet>
+</main>

@@ -1,0 +1,41 @@
+:host {
+  display: block;
+  width: 100%;
+}
+
+.marca {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+
+  img {
+    height: 40px;
+  }
+
+  // linea vertical que separa los dos logos
+  .separador {
+  width: 1px;
+  height: 30px;
+  background: #FFFFFF;
+  }
+
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--azul-header);
+  color: var(--blanco);
+  padding: 1.25rem 2rem;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.titulo {
+  font-size: 1.3rem;   
+  line-height: 1.2;
+  text-align: left;
+  flex: 1;
+  color: var(--blanco);
+}

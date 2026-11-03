@@ -1,0 +1,11 @@
+.badge {
+  padding: 0.25rem 0.75rem;
+  border-radius: 999px;
+  color: white;
+  font-size: 0.85rem;
+}
+
+.estado-AUTORIZADO { background: var(--verde-accion); }
+.estado-PENDIENTE  { background: #F5A623; }
+.estado-INACTIVO   { background: #9AA0A6; }
+.estado-RECHAZADO  { background: #D93025; }

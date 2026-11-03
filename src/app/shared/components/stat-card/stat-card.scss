@@ -1,0 +1,36 @@
+:host {
+  display: block;
+  border-radius: 8px;
+  padding: 1.5rem;
+  color: var(--blanco);
+}
+
+:host(.claro) {
+  background: var(--celeste-accion);   // azul claro
+}
+
+:host(.azul) {
+  background: var(--azul-accion);      // azul oscuro
+}
+
+.tarjeta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2.5rem;
+  width: 100%;
+}
+
+
+.valor {
+  font-size: 3.5rem;    // tamaño del numero
+  font-weight: 700;
+  color: var(--blanco);
+  line-height: 1.1;
+}
+
+.etiqueta {
+  color: var(--blanco);
+  font-size: 1.5rem;   // tamaño del texto
+  text-align: center;   // texto alineado a la derecha 
+}
