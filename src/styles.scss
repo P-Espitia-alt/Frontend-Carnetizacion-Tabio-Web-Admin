@@ -1,1 +1,29 @@
-/* You can add global styles to this file, and also import other style files */
+// Paleta de colores de EMSERTABIO, tomada de la pagina oficial.
+// Se define como variables CSS en :root para que esten disponibles
+// en toda la app sin importar nada: se usan con var(--nombre) en cualquier SCSS.
+:root {
+  --azul-header: #0943B5;
+  --azul-accion: #004884;
+  --celeste-accion: #00A4E0;
+  --verde-accion: #28A745;
+  --azul-link: #30A2FF;
+  --blanco: #FFFFFF;
+  --gris-navbar: #F6F8F9;
+  --texto-principal: #4C4C4C;
+  --texto-secundario: #6C757D;
+  --borde-gris: #E2E2E2;
+  --borde-acento: #00CBF7;
+}
+
+// Elimina los márgenes por defecto del navegador en toda la aplicación
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+}

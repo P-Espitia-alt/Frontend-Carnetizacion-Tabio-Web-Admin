@@ -14,10 +14,9 @@ import { routes } from './app.routes';
 
 export const appConfig: ApplicationConfig = {
   providers: [
+    provideRouter(routes),
     provideHttpClient(withInterceptors([authInterceptor])),
     provideBrowserGlobalErrorListeners(),
-    provideRouter(routes),
-    provideHttpClient(),
     AuthService,
     TrabajadoresService,
     AreasService,
@@ -26,3 +25,4 @@ export const appConfig: ApplicationConfig = {
     LlamadosService,
   ]
 };
+
