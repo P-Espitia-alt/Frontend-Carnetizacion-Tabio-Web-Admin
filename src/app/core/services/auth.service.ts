@@ -1,5 +1,6 @@
 import { Injectable, signal } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
+import { tap } from 'rxjs/operators';
 import { Administrador, RespuestaLogin } from '../models/administrador.model';
 
 // Sesion del administrador. Persiste el token en localStorage para que
@@ -26,12 +27,14 @@ export class AuthService {
   login(usuario: string, contrasena: string) {
     return this.http
       .post<RespuestaLogin>(`${this.baseUrl}/api/administradores/login`, { usuario, contrasena })
-      .subscribe(resp => {
-        this.token.set(resp.token);
-        this.administrador.set(resp.administrador);
-        localStorage.setItem(AuthService.TOKEN_KEY, resp.token);
-        localStorage.setItem(AuthService.ADMIN_KEY, JSON.stringify(resp.administrador));
-      });
+      .pipe(
+        tap(resp => {
+          this.token.set(resp.token);
+          this.administrador.set(resp.administrador);
+          localStorage.setItem(AuthService.TOKEN_KEY, resp.token);
+          localStorage.setItem(AuthService.ADMIN_KEY, JSON.stringify(resp.administrador));
+        })
+      );
   }
 
   cerrarSesion() {
