@@ -59,15 +59,35 @@
           <td><app-estado-badge [estado]="t.estado"></app-estado-badge></td>
           <td>{{ t.fIngreso }}</td>
           <td>{{ t.fAutorizacion }}</td>
-          <td>
-            <button class="btn-autorizar" (click)="autorizar(t)">
-              Autorizar
-            </button>
+          <td class="acciones">
+            <div class="menu-contenedor">
+              <button
+                class="btn-menu"
+                (click)="$event.stopPropagation(); toggleMenu(t.id)"
+                aria-label="Acciones"
+              >
+                &#8942;
+              </button>
+
+              <ul class="menu" *ngIf="menuAbierto === t.id">
+                <li>
+                  <button class="opcion" (click)="autorizar(t)">
+                    Autorizar
+                  </button>
+                </li>
+                <li>
+                  <button class="opcion peligro" (click)="rechazar(t)">
+                    Rechazar
+                  </button>
+                </li>
+              </ul>
+            </div>
           </td>
         </tr>
       </tbody>
     </table>
   </section>
+
 
   <!-- Boton autorizar todo -->
   <button class="btn-autorizar-todos" (click)="autorizarTodos()">
