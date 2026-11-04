@@ -1,4 +1,56 @@
 <div class="login">
-  <h1>{{ titulo }}</h1>
-  <p>En construccion</p>
+  <div class="tarjeta">
+    <!-- Marca -->
+    <div class="marca">
+    <img
+      class="logo"
+      src="assets/logo-emsertabio.png"
+      alt="Logo EMSERTABIO"
+    />
+    <div class="marca-texto">
+      <span class="marca-linea">EMSERTABIO S.A</span>
+      <span class="marca-linea">E.S.P</span>
+      <span class="marca-linea marca-linea--pequena">SERVICIOS PÚBLICOS</span>
+    </div>
+  </div>
+
+    <h1 class="titulo">{{ titulo }}</h1>
+
+    <form (ngSubmit)="ingresar()">
+  <div class="campo">
+    <input
+      type="text"
+      id="usuario"
+      name="usuario"
+      placeholder=" "
+      [(ngModel)]="usuario"
+      autocomplete="username"
+      [disabled]="isLoading()"
+    />
+    <label for="usuario">Ingrese su usuario</label>
+  </div>
+
+  <div class="campo">
+    <input
+      type="password"
+      id="contrasena"
+      name="contrasena"
+      placeholder=" "
+      [(ngModel)]="contrasena"
+      autocomplete="current-password"
+      [disabled]="isLoading()"
+    />
+    <label for="contrasena">Ingrese su contraseña</label>
+  </div>
+
+      <p class="error" *ngIf="errorMessage()">{{ errorMessage() }}</p>
+
+      <button class="btn-ingresar" type="submit" [disabled]="isLoading()">
+        <span *ngIf="!isLoading(); else cargando">Ingresar</span>
+        <ng-template #cargando>
+        <span class="spinner"></span>
+        </ng-template>
+      </button>
+    </form>
+  </div>
 </div>
