@@ -1,7 +1,10 @@
+@import url('https://fonts.googleapis.com/css2?family=Nunito+Sans:ital,opsz,wght@0,6..12,200..1000;1,6..12,200..1000&display=swap');
 // Paleta de colores de EMSERTABIO, tomada de la pagina oficial.
 // Se define como variables CSS en :root para que esten disponibles
 // en toda la app sin importar nada: se usan con var(--nombre) en cualquier SCSS.
 :root {
+  --azul-noche: #040042;
+  --azul-medio: #0089BD;
   --azul-header: #0943B5;
   --azul-accion: #004884;
   --celeste-accion: #00A4E0;
@@ -23,6 +26,8 @@
 }
 
 body {
+  font-family: 'Nunito Sans', sans-serif;
+  margin: 0;
   margin: 0;
   padding: 0;
   width: 100%;
