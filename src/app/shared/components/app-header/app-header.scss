@@ -39,3 +39,34 @@
   flex: 1;
   color: var(--blanco);
 }
+
+.btn-cerrar {
+  background: transparent;
+  border: none;
+  padding: 0.4rem;
+  border-radius: 8px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.15s;
+
+  img {
+    height: 28px;
+    width: auto;
+    display: block;
+  }
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.15);
+  }
+
+  &:active {
+    background: rgba(255, 255, 255, 0.25);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--blanco);
+    outline-offset: 2px;
+  }
+}

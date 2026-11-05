@@ -23,9 +23,15 @@ export class Login {
   readonly errorMessage = signal<string | null>(null);
   readonly isLoading = signal(false);
 
+  /*
+    Valida las credenciales contra el backend y navega al panel si son correctas.
+   */
   ingresar(): void {
+    if (this.isLoading()) return;
+
     this.errorMessage.set(null);
 
+    // Misma validacion que LoginTrabajador en el movil.
     if (!this.usuario.trim() || !this.contrasena.trim()) {
       this.errorMessage.set('Ingresa tu usuario y tu contraseña.');
       return;
@@ -33,14 +39,13 @@ export class Login {
 
     this.isLoading.set(true);
 
-    this.auth.login(this.usuario.trim(), this.contrasena).subscribe({
-      next: () => {
-        this.isLoading.set(false);
+    this.auth.login(this.usuario.trim(), this.contrasena).subscribe((resultado) => {
+      this.isLoading.set(false);
+
+      if (resultado.ok) {
         this.router.navigate(['/panel']);
-      },
-      error: () => {
-        this.isLoading.set(false);
-        this.errorMessage.set('Usuario o contraseña incorrectos.');
+      } else {
+        this.errorMessage.set(resultado.message);
       }
     });
   }

@@ -5,7 +5,13 @@
     <img src="https://drive.google.com/uc?export=download&id=1auFs8HizxRoqEd1DUOEHLk0aKwnzWf6R" alt="Logo EMSERTABIO" />
     <span class="titulo">Empresa de Servicios Públicos de Tabio<br>EMSERTABIO E.S.P</span>
   </div>
-  <button (click)="cerrarSesion.emit()">
+  <button
+    type="button"
+    class="btn-cerrar"
+    (click)="cerrarSesion.emit()"
+    aria-label="Cerrar sesión"
+    title="Cerrar sesión"
+  >
     <img src="https://drive.google.com/uc?export=download&id=1rmY_Q4LFhSLX1-EYFBF6zfEkIcWswC7N" alt="Cerrar sesion" />
   </button>
 </header>
