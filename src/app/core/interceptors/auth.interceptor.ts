@@ -1,4 +1,4 @@
-import { HttpErrorResponse, HttpInterceptorFn, HttpResponse } from '@angular/common/http';
+import { HttpErrorResponse, HttpInterceptorFn } from '@angular/common/http';
 import { inject } from '@angular/core';
 import { Router } from '@angular/router';
 import { catchError, throwError } from 'rxjs';
@@ -16,10 +16,14 @@ export const authInterceptor: HttpInterceptorFn = (req, next) => {
     ? req.clone({ setHeaders: { Authorization: `Bearer ${token}` } })
     : req;
 
+  // El login responde 401 cuando las credenciales son incorrectas: ese caso
+  // lo maneja la pantalla, no el interceptor.
+  const esLogin = req.url.includes('/api/administradores/login');
+
   return next(reqConToken).pipe(
     catchError((err: HttpErrorResponse) => {
       // 401/403 = sesion invalida o vencida: cierra sesion y manda al login.
-      if (err.status === 401 || err.status === 403) {
+      if (!esLogin && (err.status === 401 || err.status === 403)) {
         auth.cerrarSesion();
         router.navigate(['/login']);
       }
