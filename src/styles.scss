@@ -1,6 +1,8 @@
 // Paleta de colores de EMSERTABIO, tomada de la pagina oficial.
 // Se define como variables CSS en :root para que esten disponibles
 // en toda la app sin importar nada: se usan con var(--nombre) en cualquier SCSS.
+
+
 :root {
   --azul-header: #0943B5;
   --azul-accion: #004884;
@@ -13,6 +15,10 @@
   --texto-secundario: #6C757D;
   --borde-gris: #E2E2E2;
   --borde-acento: #00CBF7;
+
+  /* Degradado del login */
+  --azul-noche: #040042;
+  --azul-medio: #0089BD;
 }
 
 // Elimina los márgenes por defecto del navegador en toda la aplicación
