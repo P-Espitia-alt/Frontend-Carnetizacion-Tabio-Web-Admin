@@ -1,11 +1,10 @@
-import { HttpInterceptorFn } from '@angular/common/http';
+import { HttpErrorResponse, HttpInterceptorFn, HttpResponse } from '@angular/common/http';
 import { inject } from '@angular/core';
 import { Router } from '@angular/router';
+import { catchError, throwError } from 'rxjs';
 import { AuthService } from '../services/auth.service';
-import { HttpResponse } from '@angular/common/http';
-import { tap } from 'rxjs/operators';
 
-// Adjunta el token a cada petición y cierra sesión si el backend responde 401/403.
+// Adjunta el token a cada peticion y cierra sesion si el backend responde 401/403.
 export const authInterceptor: HttpInterceptorFn = (req, next) => {
   const auth = inject(AuthService);
   const router = inject(Router);
@@ -18,12 +17,13 @@ export const authInterceptor: HttpInterceptorFn = (req, next) => {
     : req;
 
   return next(reqConToken).pipe(
-    tap(resp => {
-      // 401/403 = sesión inválida o vencida → cierra sesión y manda al login.
-      if (resp instanceof HttpResponse && (resp.status === 401 || resp.status === 403)) {
+    catchError((err: HttpErrorResponse) => {
+      // 401/403 = sesion invalida o vencida: cierra sesion y manda al login.
+      if (err.status === 401 || err.status === 403) {
         auth.cerrarSesion();
         router.navigate(['/login']);
       }
-    })
+      return throwError(() => err);
+    }),
   );
 };
