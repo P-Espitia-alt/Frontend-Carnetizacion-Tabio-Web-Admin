@@ -23,7 +23,7 @@ export function safeApiCall<T>(peticion: Observable<T>): Observable<ApiResult<T>
  */
 function mensajeDeError(err: HttpErrorResponse): string {
   if (err.status === 0) {
-    return 'No hay conexión con el servidor. Revisa internet.';
+    return 'No hay conexión con el servidor. Revisa tu internet.';
   }
   if (err.status === 401 || err.status === 403) {
     return 'Usuario o contraseña incorrectos.';
