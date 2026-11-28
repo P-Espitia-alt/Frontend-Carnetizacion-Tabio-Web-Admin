@@ -1,4 +1,21 @@
 <div class="trabajadores">
   <h1>{{ titulo }}</h1>
-  <p>En construccion</p>
+
+  <div class="barra">
+    <div class="barraBusqueda">
+      <!-- El buscador filtra la tabla en vivo, no navega: por eso no lleva action ni method -->
+      <input type="search" class="input-busqueda" placeholder="Buscar por nombre o cédula..." [value]="textoBusqueda()"
+        (input)="textoBusqueda.set($any($event.target).value)">
+      <button type="button" class="btn-buscar" (click)="buscar()">Buscar</button>
+    </div>
+
+    <a mat-button class="btn-nuevo" routerLink="/trabajadores/nuevo">Nuevo Trabajador</a>
+  </div>
+
+  <!-- aviso cuando falla la petición al backend -->
+  <p class="error" *ngIf="error()">{{ error() }}</p>
+
+  <app-tabla-trabajadores [trabajadores]="trabajadoresFiltrados()" [areas]="areas()" modo="gestion">
+  </app-tabla-trabajadores>
+
 </div>
