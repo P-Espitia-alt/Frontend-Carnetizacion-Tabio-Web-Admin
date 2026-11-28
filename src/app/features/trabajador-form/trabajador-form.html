@@ -1,0 +1,62 @@
+<section class="form-page">
+    <!-- Título y miga de pan cambian según el modo. -->
+    <h2>{{ esEdicion() ? 'Editar Trabajador' : 'Nuevo Trabajador' }}</h2>
+    <a routerLink="/trabajadores" class="volver">Volver a Gestión de Trabajadores</a>
+
+    <form class="tarjeta" [formGroup]="form" (ngSubmit)="guardar()">
+        <div class="fila">
+            <label>
+                Nombres
+                <input formControlName="nombres" placeholder="María Antonella" />
+            </label>
+            <label>
+                Apellidos
+                <input formControlName="apellidos" placeholder="Rodríguez García" />
+            </label>
+            <label>
+                Cédula
+                <input formControlName="cedula" placeholder="1234567890" />
+            </label>
+        </div>
+
+        <div class="fila">
+            <label>
+                Área
+                <select formControlName="areaId">
+                    <option value="" disabled>Elija el área del trabajador</option>
+                    <option *ngFor="let a of areas()" [value]="a.idArea">{{ a.nombre }}</option>
+                </select>
+            </label>
+            <label>
+                Cargo
+                <input formControlName="cargo" placeholder="Cargo" />
+            </label>
+            <label>
+                Tipo de vinculación
+                <select formControlName="tipoVinculacion">
+                    <option value="" disabled>Elija el tipo de vinculación</option>
+                    <option value="PLANTA">Planta</option>
+                    <option value="CONTRATISTA">Contratista</option>
+                    <option value="OPS">OPS</option>
+                </select>
+            </label>
+        </div>
+
+        <div class="fila">
+            <!-- PIN: se engancha al control del form para que su valor llegue al payload -->
+            <mat-form-field appearance="outline">
+                <mat-label>PIN</mat-label>
+                <input matInput type="password" formControlName="pin" placeholder="Ingrese el pin del trabajador" />
+                <mat-error *ngIf="form.controls.pin.hasError('required')">El PIN es obligatorio</mat-error>
+            </mat-form-field>
+
+        </div>
+
+        <div class="acciones">
+            <a routerLink="/trabajadores" class="btn cancelar">Cancelar</a>
+            <button type="submit" class="btn guardar" [disabled]="guardando()">
+                {{ esEdicion() ? 'Actualizar' : 'Guardar' }}
+            </button>
+        </div>
+    </form>
+</section>

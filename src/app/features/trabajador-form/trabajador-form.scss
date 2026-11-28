@@ -1,0 +1,109 @@
+/* Página del formulario: fondo claro y contenido centrado con ancho máximo */
+.form-page {
+    padding: 24px;
+    max-width: 1100px;
+    margin: 0 auto;
+    color: #333;
+
+    h2 {
+        margin: 0 0 4px;
+        font-size: 22px;
+        font-weight: 500;
+        color: #1a56c4;
+    }
+}
+
+/* Enlace de regreso arriba del formulario */
+.volver {
+    display: inline-block;
+    margin-bottom: 16px;
+    font-size: 13px;
+    color: #1a56c4;
+    text-decoration: none;
+
+    &:hover {
+        text-decoration: underline;
+    }
+}
+
+/* Tarjeta gris que contiene todos los campos */
+.tarjeta {
+    background: #f1f1f1;
+    border-radius: 8px;
+    padding: 24px;
+}
+
+/* Filas de tres columnas; en pantallas angostas pasan a una sola */
+.fila {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px 20px;
+    margin-bottom: 16px;
+
+    @media (max-width: 900px) {
+        grid-template-columns: 1fr;
+    }
+
+    label {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        font-size: 13px;
+        color: #555;
+    }
+
+    input,
+    select {
+        padding: 10px 12px;
+        border: 1px solid #d5d5d5;
+        border-radius: 6px;
+        background: #fff;
+        font-size: 14px;
+        font-family: inherit;
+        color: #333;
+
+        &:focus {
+            outline: none;
+            border-color: #1a56c4;
+        }
+    }
+}
+
+/* El form-field de Material ya trae su propio estilo; aquí solo se le da ancho */
+::ng-deep .fila mat-form-field {
+    width: 100%;
+}
+
+/* Botones alineados a la derecha */
+.acciones {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 24px;
+}
+
+.btn {
+    min-width: 140px;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 6px;
+    font-size: 14px;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+
+    &.cancelar {
+        background: #f4a3a3;
+        color: #fff;
+    }
+
+    &.guardar {
+        background: #1e9e4a;
+        color: #fff;
+
+        &:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+    }
+}
