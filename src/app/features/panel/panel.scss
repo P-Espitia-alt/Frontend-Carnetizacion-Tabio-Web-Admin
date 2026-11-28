@@ -107,15 +107,22 @@
   }
 }
 
+/* Botón principal del panel: ancho completo centrado y grande para que sea
+   el foco de la sección; el hover oscurece el verde para dar respuesta al clic */
 .btn-autorizar-todos {
   display: block;
   margin: 1.5rem auto 0;
   background: var(--verde-accion);
-  color: var(--blanco);
+  color: var(--blanco) !important;
   border: none;
   padding: 0.9rem 3rem;
   border-radius: 4px;
   cursor: pointer;
   font-weight: 600;
   font-size: 1.05rem;
+
+  &:hover {
+    background-color: #256428;
+  }
 }
+

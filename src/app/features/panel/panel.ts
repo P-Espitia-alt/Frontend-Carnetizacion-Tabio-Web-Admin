@@ -1,80 +1,76 @@
-import { Component, HostListener } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { StatCard } from '../../shared/components/stat-card/stat-card';
-import { EstadoBadge } from '../../shared/components/estado-badge/estado-badge';
-
-interface AutorizacionPendiente {
-  id: string;
-  fotoUrl: string;
-  nombre: string;
-  cedula: string;
-  cargo: string;
-  area: string;
-  estado: string;
-  fIngreso: string;
-  fAutorizacion: string;
-}
+import { TablaTrabajadores } from '../../shared/components/tabla-trabajadores/tabla-trabajadores';
+import { Trabajador } from '../../core/models/trabajador.model';
+import { Area } from '../../core/models/area.model';
+import { TrabajadoresService } from '../../core/services/trabajadores.service';
+import { MatSnackBar } from '@angular/material/snack-bar';
 
 @Component({
   selector: 'app-panel',
   templateUrl: './panel.html',
   styleUrl: './panel.scss',
-  imports: [CommonModule, StatCard, EstadoBadge]
+  imports: [CommonModule, StatCard, TablaTrabajadores]
 })
 export class Panel {
-  readonly pendientes: AutorizacionPendiente[] = [
+  private readonly trabajadoresService = inject(TrabajadoresService);
+  private readonly snackBar = inject(MatSnackBar);
+
+
+  // Signal para que la tabla se repinte sola cuando llegue la lista recargada
+  readonly pendientes = signal<Trabajador[]>([
     {
       id: '1',
-      fotoUrl: '',
-      nombre: 'Juan Sebastián Silva Carde...',
       cedula: '1076622641',
+      nombres: 'Juan Sebastián',
+      apellidos: 'Silva Cardenas',
+      fotoUrl: '',
       cargo: 'Contratista',
-      area: 'Administrativa',
+      areaId: 1,
+      tipoVinculacion: 'CONTRATISTA',
       estado: 'PENDIENTE',
-      fIngreso: 'DD-MM-AAAA',
-      fAutorizacion: '----',
+      fechaIngreso: 'DD-MM-AAAA',
+      fechaAutorizacion: null,
+      pin: '',
     },
     {
       id: '2',
+      cedula: '1080954498',
+      nombres: 'Mateo Andrés',
+      apellidos: 'Rojas Quintero',
       fotoUrl: '',
-      nombre: 'Juan Sebastián Silva Carde...',
-      cedula: '1076622641',
       cargo: 'Contratista',
-      area: 'Aseo',
+      areaId: 2,
+      tipoVinculacion: 'CONTRATISTA',
       estado: 'PENDIENTE',
-      fIngreso: 'DD-MM-AAAA',
-      fAutorizacion: '----',
+      fechaIngreso: 'DD-MM-AAAA',
+      fechaAutorizacion: null,
+      pin: '',
     },
-  ];
+  ]);
 
-  /** id del trabajador cuyo menu esta abierto, o null si ninguno */
-  menuAbierto: string | null = null;
+  // Áreas para traducir areaId; por ahora vacío hasta conectar AreasService
+  readonly areas = signal<Area[]>([]);
 
-  toggleMenu(id: string): void {
-    this.menuAbierto = this.menuAbierto === id ? null : id;
+  // Vuelve a pedir los pendientes al backend tras autorizar o rechazar desde la tabla
+  recargarPendientes(): void {
+    this.trabajadoresService.pendientes().subscribe(p => this.pendientes.set(p));
   }
 
-  /** Cierra el menu al hacer clic fuera de el */
-  @HostListener('document:click')
-  cerrarMenu(): void {
-    this.menuAbierto = null;
-  }
-
-  autorizar(t: AutorizacionPendiente): void {
-    this.menuAbierto = null;
-    // Pendiente: llamar a TrabajadoresService.autorizar(t.id)
-    console.log('Autorizar a', t.nombre);
-  }
-
-  rechazar(t: AutorizacionPendiente): void {
-    this.menuAbierto = null;
-    // Pendiente: llamar a TrabajadoresService.rechazar(t.id)
-    // POST /api/trabajadores/rechazar/{id}
-    console.log('Rechazar a', t.nombre);
-  }
-
+  // Autoriza uno por uno y recarga cuando el último responda
   autorizarTodos(): void {
-    // Pendiente: llamar al endpoint masivo
-    console.log('Autorizar a todos');
+    const pendientes = this.pendientes();
+    if (pendientes.length === 0) return;
+
+    let restantes = pendientes.length;
+    pendientes.forEach(t => {
+      this.trabajadoresService.autorizar(t.id).subscribe(() => {
+        restantes--;
+        if (restantes === 0) this.recargarPendientes();
+      });
+    });
   }
+
+
 }
