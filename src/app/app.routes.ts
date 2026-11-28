@@ -5,6 +5,7 @@ import { AppLayout } from './shared/components/app-layout/app-layout';
 import { Login } from './features/login/login';
 import { Panel } from './features/panel/panel';
 import { Trabajadores } from './features/trabajadores/trabajadores';
+import { TrabajadorForm } from './features/trabajador-form/trabajador-form';
 import { Registro } from './features/registro/registro';
 import { Carnets } from './features/carnets/carnets';
 import { Reportes } from './features/reportes/reportes';
@@ -20,6 +21,8 @@ export const routes: Routes = [
       { path: '', redirectTo: 'panel', pathMatch: 'full' },
       { path: 'panel', component: Panel },
       { path: 'trabajadores', component: Trabajadores },
+      { path: 'trabajadores/nuevo', component: TrabajadorForm },
+      { path: 'trabajadores/editar/:id', component: TrabajadorForm },
       { path: 'registro', component: Registro },
       { path: 'carnets', component: Carnets },
       { path: 'reportes', component: Reportes },
