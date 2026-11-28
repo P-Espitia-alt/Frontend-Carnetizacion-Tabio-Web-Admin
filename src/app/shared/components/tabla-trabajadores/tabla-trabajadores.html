@@ -1,0 +1,201 @@
+<!-- Barra de opciones: columnas -->
+<div class="barra-tabla">
+
+    <!-- abre el menú de selección de columnas visibles de la tabla -->
+    <button mat-stroked-button class="btn-columnas" [matMenuTriggerFor]="menuColumnas">
+        
+        Editar tabla
+    </button>
+
+
+    <mat-menu #menuColumnas="matMenu">
+
+        <button mat-menu-item *ngFor="let col of columnasOpcionales" (click)="toggleColumna(col.clave)">
+
+            <mat-checkbox [checked]="esVisible(col.clave)" (click)="$event.stopPropagation()"
+                (change)="toggleColumna(col.clave)">
+            </mat-checkbox>
+
+            <span>{{ col.etiqueta }}</span>
+
+        </button>
+
+    </mat-menu>
+
+</div>
+
+
+<!-- Contenedor general de la tabla -->
+<div class="tabla-contenedor">
+
+    <!-- CABECERA -->
+    <table class="tabla tabla-cabecera">
+
+        <thead>
+            <tr>
+
+                <th *ngIf="esVisible('foto')" class="col-foto">
+                    Foto
+                </th>
+
+                <th *ngIf="esVisible('nombre')" class="col-nombre">
+                    Nombre
+                </th>
+
+                <th *ngIf="esVisible('cedula')" class="col-cedula">
+                    Cédula
+                </th>
+
+                <th *ngIf="esVisible('cargo')" class="col-cargo">
+                    Cargo
+                </th>
+
+                <th *ngIf="esVisible('area')" class="col-area">
+                    Área
+                </th>
+
+                <th *ngIf="esVisible('estado')" class="col-estado">
+                    Estado
+                </th>
+
+                <th *ngIf="esVisible('fechaIngreso')" class="col-fecha">
+                    F. Ingreso
+                </th>
+
+                <th *ngIf="esVisible('fechaAutorizacion')" class="col-fecha">
+                    F. Autorización
+                </th>
+
+                <th *ngIf="esVisible('acciones')" class="col-acciones">
+                </th>
+
+            </tr>
+        </thead>
+
+    </table>
+
+
+    <!-- CUERPO: máximo 300px de alto, con scroll -->
+    <div class="tabla-scroll" (scroll)="cerrarMenu()">
+
+        <table class="tabla tabla-cuerpo">
+
+            <tbody>
+
+                <tr *ngFor="let t of trabajadores">
+
+                    <!-- FOTO -->
+                    <td *ngIf="esVisible('foto')" class="foto col-foto">
+
+                        <img *ngIf="t.fotoUrl; else sinFoto" [src]="t.fotoUrl" [alt]="'Foto de ' + nombreCompleto(t)" />
+
+                        <ng-template #sinFoto>
+                            <div class="foto-placeholder">
+                                <mat-icon>person</mat-icon>
+                            </div>
+                        </ng-template>
+
+                    </td>
+
+
+                    <!-- NOMBRE -->
+                    <td *ngIf="esVisible('nombre')" class="nombre col-nombre">
+                        {{ nombreCompleto(t) }}
+                    </td>
+
+
+                    <!-- CÉDULA -->
+                    <td *ngIf="esVisible('cedula')" class="col-cedula">
+                        {{ t.cedula }}
+                    </td>
+
+
+                    <!-- CARGO -->
+                    <td *ngIf="esVisible('cargo')" class="col-cargo">
+                        {{ t.cargo }}
+                    </td>
+
+
+                    <!-- ÁREA -->
+                    <td *ngIf="esVisible('area')" class="col-area">
+                        {{ nombreArea(t.areaId) }}
+                    </td>
+
+
+                    <!-- ESTADO -->
+                    <td *ngIf="esVisible('estado')" class="col-estado">
+                        <app-estado-badge [estado]="t.estado"></app-estado-badge>
+                    </td>
+
+
+                    <!-- FECHA INGRESO -->
+                    <td *ngIf="esVisible('fechaIngreso')" class="col-fecha">
+                        {{ t.fechaIngreso ?? '----' }}
+                    </td>
+
+
+                    <!-- FECHA AUTORIZACIÓN -->
+                    <td *ngIf="esVisible('fechaAutorizacion')" class="col-fecha">
+                        {{ t.fechaAutorizacion ?? '----' }}
+                    </td>
+
+
+                    <!-- ACCIONES -->
+                    <td *ngIf="esVisible('acciones')" class="col-acciones">
+
+                        <button type="button" class="btn-menu" aria-label="Opciones del trabajador"
+                            (click)="toggleMenu(t.id, $event)">
+
+                            <span class="punto"></span>
+                            <span class="punto"></span>
+                            <span class="punto"></span>
+
+                        </button>
+
+                    </td>
+
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+
+    <!-- MENÚ FLOTANTE: FUERA DEL SCROLL Y DE LAS FILAS -->
+    <div class="menu-flotante" *ngIf="menuAbierto !== null && trabajadorMenu" [class.menu-arriba]="menuArriba"
+        [style.top.px]="menuTop" [style.left.px]="menuLeft" (click)="$event.stopPropagation()">
+
+        <!-- EDITAR -->
+        <button type="button" class="menu-item" [routerLink]="['/trabajadores/editar', trabajadorMenu.id]"
+            (click)="cerrarMenu()">
+
+            Editar
+
+        </button>
+
+
+        <!-- AUTORIZAR Y RECHAZAR -->
+        <ng-container *ngIf="modo === 'panel' && trabajadorMenu.estado === 'PENDIENTE'">
+
+            <button type="button" class="menu-item"
+                (click)="confirmarAccion(trabajadorMenu, 'autorizar'); cerrarMenu()">
+
+                Autorizar
+
+            </button>
+
+
+            <button type="button" class="menu-item menu-item--peligro"
+                (click)="confirmarAccion(trabajadorMenu, 'rechazar'); cerrarMenu()">
+
+                Rechazar
+
+            </button>
+
+        </ng-container>
+
+    </div>
+
+</div>

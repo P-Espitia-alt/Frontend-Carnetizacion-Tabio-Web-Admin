@@ -1,0 +1,257 @@
+
+// barra superior con el menú de columnas, alineada al borde derecho de la tabla
+.barra-tabla {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+  color: var(--azul-accion);
+}
+
+/*
+  contenedor de la tabla.
+  el redondeo se aplica a las celdas de la cabecera y no al contenedor con overflow,
+  porque un overflow hidden aquí recortaría el menú flotante de acciones.
+  position relative sirve de referencia para elementos posicionados dentro de la tabla.
+*/
+.tabla-contenedor {
+  position: relative;
+  border-radius: 8px;
+
+  .tabla-cabecera th:first-child {
+    border-top-left-radius: 8px;
+  }
+
+  .tabla-cabecera th:last-child {
+    border-top-right-radius: 8px;
+  }
+}
+
+// altura fija de cabecera más cinco filas; al superarla aparece scroll vertical en el cuerpo
+.tabla-scroll {
+  max-height: 300px;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+/*
+  reglas comunes a cabecera y cuerpo.
+  border-collapse separate permite que cada celda conserve su propio borde y radio.
+  table-layout fixed hace que ambas tablas calculen los mismos anchos de columna.
+*/
+.tabla {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  background: var(--blanco);
+  table-layout: fixed;
+
+  // el texto largo se trunca con puntos suspensivos en lugar de romper el ancho de la columna
+  th,
+  td {
+    padding: 0.75rem 1rem;
+    text-align: left;
+    border-bottom: 1px solid var(--borde-gris);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  th {
+    background: var(--azul-accion);
+    color: var(--blanco);
+    font-weight: 600;
+  }
+}
+
+// foto y acciones llevan ancho fijo porque son elementos gráficos, no texto que se reparta
+.col-foto {
+  width: 48px;
+  text-align: center;
+}
+
+/*
+  la celda de acciones nunca recorta su contenido:
+  el menú flotante tiene que poder salir de los límites de la celda.
+*/
+.col-acciones {
+  width: 48px;
+  min-width: 48px;
+  text-align: center;
+  overflow: visible !important;
+}
+
+// columnas de texto que sí deben truncarse cuando el contenido excede el ancho disponible
+.col-cedula,
+.col-cargo,
+.col-area,
+.col-estado,
+.col-fecha,
+.col-nombre {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+// la foto se muestra circular y recortada; la celda no trunca porque es una imagen, no texto
+td.foto {
+  overflow: visible;
+  text-overflow: clip;
+
+  img {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    object-fit: cover;
+  }
+}
+
+// círculo gris con iniciales o icono cuando el trabajador no tiene foto cargada
+.foto-placeholder {
+  width: 32px;
+  height: 32px;
+  margin: 0 auto;
+  border-radius: 50%;
+  background: var(--borde-gris);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  mat-icon {
+    font-size: 20px;
+    width: 20px;
+    height: 20px;
+    color: var(--blanco);
+  }
+}
+
+/*
+  el panel del menú de columnas de angular material se renderiza fuera del componente,
+  por eso necesita ng-deep; se fuerza fondo blanco y sombra para separarlo de la tabla.
+*/
+::ng-deep .mat-mdc-menu-panel {
+  background: var(--blanco) !important;
+  box-shadow: 0 4px 12px rgba(76, 76, 76, 0.15) !important;
+}
+
+// botón de tres puntos verticales que abre el menú de acciones de cada fila
+.btn-menu {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  gap: 3px;
+
+  width: 28px;
+  height: 28px;
+
+  padding: 0;
+  border: none;
+  border-radius: 4px;
+
+  background: transparent;
+  cursor: pointer;
+
+  &:hover {
+    background: var(--gris-navbar);
+  }
+
+  /*
+    los puntos llevan min-width y min-height porque flex podría comprimirlos
+    hasta hacerlos desaparecer si el botón queda sin espacio.
+  */
+  .punto {
+    display: block;
+
+    width: 4px;
+    height: 4px;
+
+    min-width: 4px;
+    min-height: 4px;
+
+    border-radius: 50%;
+    background: var(--texto-principal);
+  }
+}
+
+/*
+  menú de acciones de cada fila.
+  se usa position fixed para que no dependa del scroll de la tabla ni del overflow
+  de sus contenedores; la posición exacta la calcula el componente en el ts.
+  el z-index alto lo deja por encima de la cabecera y de cualquier otro elemento de la página.
+*/
+.menu-flotante {
+  position: fixed;
+
+  z-index: 99999;
+
+  width: max-content;
+  min-width: 0;
+
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+
+  padding: 4px 0;
+
+  background: var(--blanco);
+
+  border: 1px solid var(--borde-gris);
+  border-radius: 5px;
+
+  box-shadow: 0 4px 12px rgba(76, 76, 76, 0.15);
+
+  text-align: left;
+}
+
+// opciones dentro del menú flotante; white-space nowrap evita que el texto se parta en dos líneas
+.menu-item {
+  display: block;
+
+  width: 100%;
+
+  padding: 7px 12px;
+
+  border: none;
+  background: transparent;
+
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 18px;
+
+  color: var(--texto-principal);
+
+  text-align: left;
+  white-space: nowrap;
+
+  cursor: pointer;
+
+  &:hover {
+    background: var(--gris-navbar);
+  }
+
+  // variante para acciones destructivas como rechazar, en rojo para diferenciarla de las demás
+  &--peligro {
+    color: #c62828;
+  }
+}
+
+/* El botón de columnas se alinea con la barra de herramientas: mismo alto,
+   borde y tipografía que los demás controles, y el texto en el azul
+   institucional en lugar del gris por defecto de material */
+.btn-columnas {
+  padding: 0.75rem 0.75rem;
+  font-size: 1rem;
+  border: none;
+  border-radius: 6px;
+  background: var(--texto-secundario);
+  color: var(--blanco) !important;
+  cursor: pointer;
+
+  &:hover {
+    background-color: var(--texto-principal);
+  }
+}
