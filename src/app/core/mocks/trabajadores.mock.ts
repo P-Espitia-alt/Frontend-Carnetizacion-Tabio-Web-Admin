@@ -1,0 +1,87 @@
+import { Trabajador } from '../models/trabajador.model';
+
+/*
+  Listado de prueba para maquetar la tabla mientras el backend no responde.
+  Cubre los cuatro estados y las tres modalidades de vinculación para que
+  se puedan ver todos los estilos de la columna Estado de una sola vez.
+ */
+export const TRABAJADORES_MOCK: Trabajador[] = [
+  {
+    id: '2641',
+    cedula: '1076622641',
+    nombres: 'Juan Sebastián',
+    apellidos: 'Silva Cardona',
+    fotoUrl: null,
+    cargo: 'Contratista',
+    areaId: 1,
+    tipoVinculacion: 'CONTRATISTA',
+    estado: 'PENDIENTE',
+    fechaIngreso: '2026-11-20',
+    fechaAutorizacion: null,
+  },
+  {
+    id: '4756',
+    cedula: '1029384756',
+    nombres: 'María Antonia',
+    apellidos: 'Rodríguez García',
+    fotoUrl: null,
+    cargo: 'Auxiliar de aseo',
+    areaId: 2,
+    tipoVinculacion: 'PLANTA',
+    estado: 'AUTORIZADO',
+    fechaIngreso: '2026-03-02',
+    fechaAutorizacion: null,
+  },
+  {
+    id: '8236',
+    cedula: '1015478236',
+    nombres: 'Carlos Andrés',
+    apellidos: 'Peña Mora',
+    fotoUrl: null,
+    cargo: 'Operario de acueducto',
+    areaId: 3,
+    tipoVinculacion: 'OPS',
+    estado: 'AUTORIZADO',
+    fechaIngreso: '2025-08-15',
+    fechaAutorizacion: null,
+  },
+  {
+    id: '4455',
+    cedula: '1122334455',
+    nombres: 'Laura Camila',
+    apellidos: 'Ospina Rincón',
+    fotoUrl: null,
+    cargo: 'Técnica de aseo',
+    areaId: 2,
+    tipoVinculacion: 'PLANTA',
+    estado: 'INACTIVO',
+    fechaIngreso: '2024-01-22',
+    fechaAutorizacion: null,
+  },
+  {
+    id: '2194',
+    cedula: '1053872194',
+    nombres: 'Andrés Felipe',
+    apellidos: 'Gómez Salazar',
+    fotoUrl: null,
+    cargo: 'Contratista',
+    areaId: 4,
+    tipoVinculacion: 'CONTRATISTA',
+    estado: 'RECHAZADO',
+    fechaIngreso: '2026-11-10',
+    fechaAutorizacion: null,
+  },
+  {
+    id: '5432',
+    cedula: '1098765432',
+    nombres: 'Diana Marcela',
+    apellidos: 'Torres Beltrán',
+    fotoUrl: null,
+    cargo: 'Ingeniera de planeación',
+    areaId: 5,
+    tipoVinculacion: 'PLANTA',
+    estado: 'PENDIENTE',
+    fechaIngreso: '2026-11-18',
+    fechaAutorizacion: null
+  },
+];
