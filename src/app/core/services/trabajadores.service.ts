@@ -25,6 +25,12 @@ export class TrabajadoresService {
       .pipe(map(mapear));
   }
 
+  // Actualiza un trabajador existente. El id va en la ruta y el body lleva los mismos campos que el registro.
+  actualizar(id: string, datos: NuevoTrabajador) {
+    return this.http.put<TrabajadorDto>(`${this.baseUrl}/api/trabajadores/actualizar/${id}`, datos)
+      .pipe(map(mapear));
+  }
+
   autorizar(id: string) {
     return this.http.put<TrabajadorDto>(`${this.baseUrl}/api/trabajadores/autorizar/${id}`, {})
       .pipe(map(mapear));
@@ -65,5 +71,6 @@ function mapear(dto: TrabajadorDto): Trabajador {
     tipoVinculacion: dto.tipoVinculacion as Trabajador['tipoVinculacion'],
     estado: dto.estado as Trabajador['estado'],
     fechaIngreso: dto.fechaIngreso,
+    fechaAutorizacion: dto.fechaAutorizacion
   };
 }

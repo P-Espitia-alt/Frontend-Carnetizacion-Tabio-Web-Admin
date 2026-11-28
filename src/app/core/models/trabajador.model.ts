@@ -13,6 +13,8 @@ export interface Trabajador {
   tipoVinculacion: TipoVinculacion | null;
   estado: EstadoTrabajador;
   fechaIngreso: string | null; // yyyy-MM-dd
+  fechaAutorizacion: string | null
+  pin?: string;
 }
 
 // Nombre listo para mostrar en pantalla.
